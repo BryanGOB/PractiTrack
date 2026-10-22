@@ -1,0 +1,18 @@
+# Entorno virtual
+.venv/
+
+# Variables privadas
+.env
+
+# Archivos de Python
+__pycache__/
+*.pyc
+
+# Base de datos local
+db.sqlite3
+
+# Archivos del sistema
+.DS_Store
+
+# Archivos subidos por usuarios
+media/
