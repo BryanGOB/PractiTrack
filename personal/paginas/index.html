@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla Grid Layout con Colores</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Definición de la paleta de colores solicitada */
+        :root {
+            --color-rojo: #ff4d4d;
+            --color-violeta: #8e44ad;
+            --color-azul: #2980b9;
+            --color-turquesa: #1abc9c;
+            --color-verde: #2ecc71;
+            --color-amarillo: #f1c40f;
+            --color-naranja: #e67e22;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--color-azul); /* Fondo Azul */
+            height: 100vh;
+            padding: 12px;
+        }
+
+        /* Contenedor Principal en CSS Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 220px 1fr 180px; /* Columnas: Nav | Article | Ads */
+            grid-template-rows: 110px 1fr 90px;     /* Filas: Header | Contenido | Footer */
+            gap: 12px;                               /* Espaciado entre bloques */
+            height: calc(100vh - 24px);
+            
+            /* Mapeo exacto de la plantilla original */
+            grid-template-areas:
+                "header  header  header"
+                "nav     article ads"
+                "nav     footer  ads";
+        }
+
+        /* Estilos generales para las cajas */
+        .grid-item {
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+            border-radius: 4px;
+        }
+
+        /* Asignación de áreas y colores distintivos */
+        header {
+            grid-area: header;
+            background-color: var(--color-rojo);
+        }
+
+        nav {
+            grid-area: nav;
+            background-color: var(--color-violeta);
+        }
+
+        article {
+            grid-area: article;
+            background-color: var(--color-amarillo);
+            color: #2c3e50; /* Texto oscuro para buen contraste en fondo amarillo */
+        }
+
+        aside {
+            grid-area: ads;
+            background-color: var(--color-turquesa);
+        }
+
+        footer {
+            grid-area: footer;
+            background-color: var(--color-verde);
+        }
+
+        /* Elemento decorativo dentro de Article con el color Naranja */
+        .badge-naranja {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background-color: var(--color-naranja);
+            color: #ffffff;
+            font-size: 0.85rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        <header class="grid-item">Header (Rojo)</header>
+        <nav class="grid-item">Nav (Violeta)</nav>
+        <article class="grid-item">
+            Article (Amarillo)
+            <br>
+            <span class="badge-naranja">Detalle (Naranja)</span>
+        </article>
+        <aside class="grid-item">Ads (Turquesa)</aside>
+        <footer class="grid-item">Footer (Verde)</footer>
+    </div>
+
+</body>
+</html>
